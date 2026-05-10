@@ -253,7 +253,7 @@ export function LeadForm() {
                           onClick={() => setIntent(opt.value)}
                           aria-pressed={selected}
                           className={[
-                            "inline-flex items-center justify-center rounded-full px-5 py-2.5 font-body text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-zippy-lime/50 sm:text-base",
+                            "inline-flex items-center justify-center rounded-full px-5 py-3 min-h-11 font-body text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-zippy-lime/50 sm:text-base",
                             selected
                               ? "border border-zippy-lime bg-zippy-lime text-zippy-charcoal shadow-sm"
                               : "border border-zippy-cream/20 bg-transparent text-zippy-cream hover:border-zippy-cream/40 hover:bg-zippy-cream/5",
@@ -281,7 +281,7 @@ export function LeadForm() {
                           onClick={() => setSlot(opt.value)}
                           aria-pressed={selected}
                           className={[
-                            "inline-flex items-center justify-center rounded-full px-5 py-2.5 font-body text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-zippy-lime/50 sm:text-base",
+                            "inline-flex items-center justify-center rounded-full px-5 py-3 min-h-11 font-body text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-zippy-lime/50 sm:text-base",
                             selected
                               ? "border border-zippy-lime bg-zippy-lime text-zippy-charcoal shadow-sm"
                               : "border border-zippy-cream/20 bg-transparent text-zippy-cream hover:border-zippy-cream/40 hover:bg-zippy-cream/5",

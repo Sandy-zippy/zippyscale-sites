@@ -113,7 +113,7 @@ export function CinematicReel() {
             >
               <Image
                 src={withBase(`/showcases/${s.slug}.png`)}
-                alt={`${s.client} landing page`}
+                alt={`${s.client} live landing page screenshot, ${s.industry}, ${s.outcome}`}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"

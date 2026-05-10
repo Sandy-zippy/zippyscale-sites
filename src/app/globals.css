@@ -10,6 +10,8 @@
   --color-zippy-cream: #FFFDF7;
   --color-zippy-charcoal: #2A2A35;
   --color-zippy-lime: #D5EB4B;
+  --color-zippy-lime-dark: #5A6E0F;
+  --color-zippy-cream-shade: #F5F1E2;
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
   --font-heading: var(--font-space-grotesk);

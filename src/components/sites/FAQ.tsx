@@ -18,21 +18,21 @@ const faqs = [
   },
   {
     q: "Do you do WordPress?",
-    a: "We default away from WordPress because Framer and Next.js are faster, cleaner, and score better on Core Web Vitals (which Google now uses to rank you). If you require WordPress &mdash; existing plugin ecosystem, hosted shop, internal team familiarity &mdash; we add ₹25K to the quote.",
+    a: "We default away from WordPress because Framer and Next.js are faster, cleaner, and score better on Core Web Vitals (which Google now uses to rank you). If you require WordPress (existing plugin ecosystem, hosted shop, internal team familiarity), we add ₹25K to the quote.",
   },
   {
     q: "What if I&apos;m unhappy with the design?",
-    a: "Sprint Page includes 1 revision round. Quick Site includes 2 rounds plus 30 days of post-launch bug-fix support. Beyond that we charge ₹5K/hour for changes &mdash; because at that point we&apos;re building you a different site.",
+    a: "Sprint Page includes 1 revision round. Quick Site includes 2 rounds plus 30 days of post-launch bug-fix support. Beyond that we charge ₹5K/hour for changes. At that point we&apos;re building you a different site.",
   },
   {
     q: "How fast do you actually deliver?",
-    a: "Sprint Page in 7 calendar days from payment received. Quick Site in 14. The clock pauses if you go silent on us mid-sprint &mdash; otherwise we hit those dates every time. We&apos;ve never blown a delivery date on a paid sprint.",
+    a: "Sprint Page in 7 calendar days from payment received. Quick Site in 14. The clock pauses if you go silent on us mid-sprint, otherwise we hit those dates every time. We&apos;ve never blown a delivery date on a paid sprint.",
   },
 ];
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-[#F8F6EE] py-24">
+    <section id="faq" className="bg-zippy-cream-shade py-24">
       <div className="mx-auto max-w-3xl px-6 sm:px-10">
         <h2 className="mb-12 text-center font-heading text-5xl text-zippy-charcoal sm:text-6xl">
           Things people ask before they buy.
@@ -49,7 +49,7 @@ export function FAQ() {
               className="group border-b border-zippy-charcoal/10 last:border-b-0"
             >
               <AccordionPrimitive.Header className="flex">
-                <AccordionPrimitive.Trigger className="group/trigger relative flex flex-1 items-center justify-between gap-6 py-6 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zippy-lime/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F6EE]">
+                <AccordionPrimitive.Trigger className="group/trigger relative flex flex-1 items-center justify-between gap-6 py-6 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zippy-lime/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zippy-cream-shade">
                   <span className="relative font-heading text-xl text-zippy-charcoal sm:text-2xl">
                     {faq.q}
                     <span

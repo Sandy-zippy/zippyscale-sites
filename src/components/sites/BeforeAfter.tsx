@@ -178,7 +178,7 @@ export function BeforeAfter() {
                 fontSize="22"
                 opacity="0.55"
               >
-                AFTER — Framer rebuild
+                AFTER · Framer rebuild
               </text>
               <text
                 x="120"
@@ -320,7 +320,7 @@ export function BeforeAfter() {
                   fontSize="22"
                   opacity="0.7"
                 >
-                  BEFORE — Old WordPress site
+                  BEFORE · Old WordPress site
                 </text>
                 <text
                   x="120"

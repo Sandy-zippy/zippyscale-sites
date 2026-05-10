@@ -25,7 +25,7 @@ const item: Variants = {
 
 export function Hero() {
   return (
-    <section
+    <header
       id="hero"
       className="relative isolate min-h-screen w-full overflow-hidden bg-zippy-cream text-zippy-charcoal"
     >
@@ -201,6 +201,6 @@ export function Hero() {
           </svg>
         </motion.span>
       </motion.a>
-    </section>
+    </header>
   );
 }

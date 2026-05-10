@@ -90,14 +90,14 @@ export function CaseStudies() {
     <section id="case-studies" className="bg-zippy-cream py-24 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#B8CF2E] mb-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-zippy-lime-dark mb-4">
             10 industry scenarios · 4-week playbooks
           </p>
           <h2 className="font-heading text-5xl sm:text-6xl text-zippy-charcoal mb-6">
             Find your industry. Read what we&apos;d build.
           </h2>
           <p className="font-body text-lg text-zippy-charcoal/70 max-w-2xl mx-auto">
-            Each scenario is a real Indian SMB pain we&apos;ve mapped end-to-end &mdash; with the 4-week stack, the before/after numbers, and the price. Click any card to read the full playbook.
+            Each scenario is a real Indian SMB pain we&apos;ve mapped end-to-end. With the 4-week stack, the before/after numbers, and the price. Click any card to read the full playbook.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function CaseStudies() {
               className="group bg-white border border-zippy-charcoal/10 rounded-2xl p-6 hover:border-zippy-lime hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
             >
               <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#B8CF2E]">
+                <span className="font-mono text-xs uppercase tracking-widest text-zippy-lime-dark">
                   {c.industry}
                 </span>
                 <svg className="w-4 h-4 text-zippy-charcoal/40 group-hover:text-zippy-charcoal transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
