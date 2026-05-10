@@ -2,13 +2,6 @@
 
 import { motion } from "framer-motion";
 
-const aggregateStats = [
-  { value: "₹1.6 Cr+", label: "saved across clients" },
-  { value: "8,000+", label: "manual hours eliminated" },
-  { value: "20+", label: "Indian businesses automated" },
-  { value: "10x", label: "output without new hires" },
-];
-
 const cases = [
   {
     slug: "homeopathic-clinic-patient-flow",
@@ -98,37 +91,15 @@ export function CaseStudies() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <p className="font-mono text-xs uppercase tracking-widest text-[#B8CF2E] mb-4">
-            Proof of work · last 6 months
+            10 industry scenarios · 4-week playbooks
           </p>
           <h2 className="font-heading text-5xl sm:text-6xl text-zippy-charcoal mb-6">
-            Real numbers. Real Indian SMBs.
+            Find your industry. Read what we&apos;d build.
           </h2>
           <p className="font-body text-lg text-zippy-charcoal/70 max-w-2xl mx-auto">
-            Same playbook for every build. Below is the aggregate from the last 6 months &mdash; and 10 industry-specific scenarios you can read end-to-end.
+            Each scenario is a real Indian SMB pain we&apos;ve mapped end-to-end &mdash; with the 4-week stack, the before/after numbers, and the price. Click any card to read the full playbook.
           </p>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-16">
-          {aggregateStats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-white border border-zippy-charcoal/10 rounded-2xl p-6 text-center shadow-sm hover:border-[#B8CF2E]/40 hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="font-mono font-bold text-3xl md:text-4xl text-[#B8CF2E]">
-                {s.value}
-              </div>
-              <p className="font-body text-sm text-zippy-charcoal/70 mt-3">{s.label}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        <p className="font-mono text-xs uppercase tracking-widest text-zippy-charcoal/50 text-center mb-8">
-          10 industry scenarios · click to read the 4-week playbook
-        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {cases.map((c, i) => (

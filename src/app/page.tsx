@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sites/Hero";
+import { SocialProofBar } from "@/components/sites/SocialProofBar";
 import { CinematicReel } from "@/components/sites/CinematicReel";
 import { PricingTiers } from "@/components/sites/PricingTiers";
 import { USPStrip } from "@/components/sites/USPStrip";
@@ -20,6 +21,7 @@ export default function Page() {
   return (
     <main>
       <Hero />
+      <SocialProofBar />
       <CinematicReel />
       <PricingTiers />
       <USPStrip />

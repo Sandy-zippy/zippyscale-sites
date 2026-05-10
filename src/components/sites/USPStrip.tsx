@@ -20,9 +20,9 @@ const iconProps = {
 
 const usps: USP[] = [
   {
-    title: "Fast",
+    title: "Fast enough to keep your ad spend warm",
     description:
-      "7-day landing pages. 14-day websites. From payment received.",
+      "Most agencies take 4–8 weeks. Yours goes live in 7 days (Sprint Page) or 14 (Quick Site). From payment, not from kickoff call.",
     icon: (
       <svg aria-hidden className={iconClass} {...iconProps}>
         {/* Lightning bolt */}
@@ -31,9 +31,9 @@ const usps: USP[] = [
     ),
   },
   {
-    title: "Motion-first",
+    title: "Motion-first, not template-first",
     description:
-      "Animations baked in, not bolted on. Built with Higgsfield, Jitter, Framer Motion.",
+      "We build with Higgsfield (cinematic reels), Jitter (kinetic type), and Framer Motion (interactions). Your visitors actually feel the brand.",
     icon: (
       <svg aria-hidden className={iconClass} {...iconProps}>
         {/* Film / reel */}
@@ -47,9 +47,9 @@ const usps: USP[] = [
     ),
   },
   {
-    title: "Tracked",
+    title: "Tracked from the first click",
     description:
-      "GA4, Meta Pixel, and GHL CRM wired from Day 1. No tracking holes ever.",
+      "GA4 + Meta Pixel + your CRM (GHL/HubSpot/Sheets) wired Day 1. Every form, every click, every rupee accounted for. No tracking holes, ever.",
     icon: (
       <svg aria-hidden className={iconClass} {...iconProps}>
         {/* Bar chart */}
