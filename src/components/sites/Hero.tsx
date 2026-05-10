@@ -100,22 +100,22 @@ export function Hero() {
           animate="show"
           className="flex flex-col items-center"
         >
-          {/* Offer badge — the meaty pitch lives up here */}
+          {/* ICP callout — visitor self-identifies */}
           <motion.div variants={item}>
-            <span className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-zippy-lime px-5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-zippy-charcoal shadow-sm ring-1 ring-zippy-charcoal/10 sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-zippy-charcoal" />
-              Indian SMBs · LP ₹50K / 7 days · Site ₹1L / 14 days
+            <span className="inline-flex items-center gap-2 rounded-full border border-zippy-charcoal/15 bg-zippy-cream px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-zippy-charcoal/75 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-zippy-lime" />
+              For Indian SMBs running paid ads
             </span>
           </motion.div>
 
-          {/* Headline */}
+          {/* Headline — problem callout + solution promise (PAS) */}
           <motion.h1
             variants={item}
-            className="mt-8 max-w-5xl font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-7xl lg:text-8xl"
+            className="mt-8 max-w-5xl font-heading text-[2.6rem] font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
           >
-            Fast.{" "}
+            Your landing page is{" "}
             <span className="relative inline-block">
-              <span className="relative z-10">Motion-first.</span>
+              <span className="relative z-10">leaking ad spend.</span>
               <motion.span
                 aria-hidden
                 initial={{ scaleX: 0 }}
@@ -124,16 +124,17 @@ export function Hero() {
                 className="absolute inset-x-0 bottom-1 -z-0 h-3 origin-left rounded-sm bg-zippy-lime sm:bottom-2 sm:h-4 lg:h-5"
               />
             </span>
-            <br className="hidden sm:block" /> Conversion-tracked.
+            <br className="hidden sm:block" /> We rebuild it in 7 days.
           </motion.h1>
 
-          {/* Sub — punchy benefit, not feature list */}
+          {/* Sub — concrete offer details */}
           <motion.p
             variants={item}
             className="mt-8 max-w-2xl font-body text-lg leading-relaxed text-zippy-charcoal/75 sm:text-xl"
           >
-            Your ads are landing on slow WordPress, broken trackers, or a freelancer&apos;s half-baked Framer.{" "}
-            <span className="text-zippy-charcoal">We rebuild the page in under two weeks. Fixed price. New offer, May 2026.</span>
+            <span className="font-mono font-semibold text-zippy-charcoal">Sprint Page ₹50K · 7 days.</span>{" "}
+            <span className="font-mono font-semibold text-zippy-charcoal">Quick Site ₹1L · 14 days.</span>{" "}
+            Conversion-tracked from Day 1. Built in-house at ZippyScale. Pricing visible, fixed timeline, audit on the call.
           </motion.p>
 
           {/* CTAs */}
