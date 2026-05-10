@@ -6,27 +6,27 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     q: "Why is your pricing visible? Most agencies hide it.",
-    a: "Because we are confident in our value, and we want to save you time. If you cannot afford ₹50K for a landing page, we are not the right fit, and we both find that out in 30 seconds instead of 30 minutes.",
+    a: "We&apos;re confident in our value and we want to save you time. If ₹50K for a landing page is out of budget, we&apos;re not the right fit and you find out in 30 seconds, not 30 minutes.",
   },
   {
     q: "Who actually builds my site?",
-    a: "ZippyScale, in-house, with an AI-assisted workflow. The same workflow that built this page you are reading. No outsourcing, no freelancer marketplaces.",
+    a: "ZippyScale, in-house, with an AI-assisted workflow. The same workflow that built this page you&apos;re reading. No outsourcing, no freelancer marketplace lottery.",
   },
   {
     q: "What if my project is bigger than your standard scope?",
-    a: "That is the Custom tier. We quote it on the call after understanding what you actually need. No padding, no surprises.",
+    a: "That&apos;s the Custom tier. We quote it on the call once we understand what you actually need. No padding, no &lsquo;starting from&rsquo; pricing, no surprises after the contract.",
   },
   {
     q: "Do you do WordPress?",
-    a: "We default away from WordPress because Framer and Next.js are faster, cleaner, and score better on Core Web Vitals. If you require WordPress (existing plugin ecosystem, hosted shop, etc.), we add ₹25K to the quote.",
+    a: "We default away from WordPress because Framer and Next.js are faster, cleaner, and score better on Core Web Vitals (which Google now uses to rank you). If you require WordPress &mdash; existing plugin ecosystem, hosted shop, internal team familiarity &mdash; we add ₹25K to the quote.",
   },
   {
-    q: "What if I am unhappy with the design?",
-    a: "Sprint Page includes 1 revision round. Quick Site includes 2 rounds plus 30 days of post-launch bug-fix support. Beyond that, we charge ₹5K per hour for changes.",
+    q: "What if I&apos;m unhappy with the design?",
+    a: "Sprint Page includes 1 revision round. Quick Site includes 2 rounds plus 30 days of post-launch bug-fix support. Beyond that we charge ₹5K/hour for changes &mdash; because at that point we&apos;re building you a different site.",
   },
   {
     q: "How fast do you actually deliver?",
-    a: "Sprint Page in 7 calendar days from payment. Quick Site in 14. The clock pauses if you go silent on us, but otherwise we hit those dates every time.",
+    a: "Sprint Page in 7 calendar days from payment received. Quick Site in 14. The clock pauses if you go silent on us mid-sprint &mdash; otherwise we hit those dates every time. We&apos;ve never blown a delivery date on a paid sprint.",
   },
 ];
 

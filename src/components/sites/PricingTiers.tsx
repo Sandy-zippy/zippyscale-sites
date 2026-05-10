@@ -126,11 +126,10 @@ export function PricingTiers() {
             Pricing
           </span>
           <h2 className="mt-4 text-center font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-6xl">
-            Pricing. Visible. No surprises.
+            Two prices. Three days from quote to live.
           </h2>
           <p className="mx-auto mt-4 mb-16 max-w-2xl text-center font-body text-lg leading-relaxed text-zippy-charcoal/70">
-            One transparent number per tier. Pick what fits, request a call, we
-            build it.
+            Pick the tier, request a call, pay advance, we build. Tracking baked in. No agency fluff. No hidden hours.
           </p>
         </motion.div>
 

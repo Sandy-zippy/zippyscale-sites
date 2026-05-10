@@ -132,7 +132,7 @@ export function Hero() {
             variants={item}
             className="mt-8 max-w-2xl font-body text-lg leading-relaxed text-zippy-charcoal/70 sm:text-xl"
           >
-            Landing pages in 7 days. Websites in 14. Pricing visible. No surprises.
+            For Indian SMBs running ads. Landing page <span className="font-mono font-semibold text-zippy-charcoal">₹50K · 7 days.</span> Website <span className="font-mono font-semibold text-zippy-charcoal">₹1L · 14 days.</span> Tracking baked in. Pricing visible.
           </motion.p>
 
           {/* CTAs */}
