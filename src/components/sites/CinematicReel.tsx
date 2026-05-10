@@ -5,17 +5,19 @@ import { motion, type Variants } from "framer-motion";
 
 type Reel = {
   slug: string;
-  client: string;
-  result: string;
+  industry: string;
+  outcome: string;
 };
 
+// Industry-anchored scenarios (no fake client metrics).
+// Maps to the real case study registry at zippyscale.in/case-studies/
 const reels: Reel[] = [
-  { slug: "nubuild", client: "NUBuild", result: "+340% leads" },
-  { slug: "iyra", client: "Iyra / Ethames", result: "480 seats sold" },
-  { slug: "pawme", client: "PawMe", result: "Kickstarter ready" },
-  { slug: "sunrise", client: "Sunrise Drivers", result: "60% lower CPL" },
-  { slug: "businessmint", client: "BusinessMint", result: "New brand live" },
-  { slug: "celestial", client: "Celestial", result: "2x conversion" },
+  { slug: "homeopathic-clinic-patient-flow", industry: "Healthcare", outcome: "No-shows 30% to under 15%" },
+  { slug: "coaching-institute-admission-to-enrollment", industry: "Education", outcome: "5 counsellor WhatsApps to 1" },
+  { slug: "auto-parts-distribution-order-automation", industry: "Manufacturing", outcome: "12 hrs/wk to zero on order entry" },
+  { slug: "hvac-manufacturing-po-to-production-automation", industry: "Manufacturing", outcome: "Quote turn 2 days to 4 hrs" },
+  { slug: "d2c-apparel-beauty-retention-automation", industry: "D2C", outcome: "Lead-to-touch 6 hrs to 5 min" },
+  { slug: "hospitality-fnb-reservations-loyalty-stack", industry: "Hospitality", outcome: "Zomato recon 2 days to 90 min" },
 ];
 
 // Per-reel gradient angle so each placeholder feels distinct.
@@ -56,7 +58,7 @@ export function CinematicReel() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center font-heading text-5xl font-bold tracking-tight text-zippy-charcoal sm:text-6xl mb-4"
         >
-          Look at what we ship.
+          Six industries. One stack.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -65,8 +67,7 @@ export function CinematicReel() {
           transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/70 mb-16"
         >
-          Six recent client builds. Same stack, same speed, same tracking we&apos;ll
-          use for yours.
+          The same productized playbook adapted to six Indian SMB realities. Same speed, same tracking, same delivery rhythm.
         </motion.p>
 
         <motion.div
@@ -124,17 +125,17 @@ export function CinematicReel() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zippy-charcoal/70 to-transparent"
               />
 
-              {/* Result tag — top right */}
+              {/* Outcome tag — top right */}
               <div className="absolute right-4 top-4 z-10">
                 <span className="inline-flex items-center rounded-full bg-zippy-lime px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-zippy-charcoal shadow-sm">
-                  {reel.result}
+                  {reel.outcome}
                 </span>
               </div>
 
-              {/* Client name — bottom left */}
+              {/* Industry name — bottom left */}
               <div className="absolute bottom-5 left-5 z-10">
                 <h3 className="font-heading text-xl font-semibold text-zippy-cream drop-shadow-md">
-                  {reel.client}
+                  {reel.industry}
                 </h3>
               </div>
             </motion.div>
