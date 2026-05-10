@@ -1,31 +1,56 @@
-// TODO: Replace gradient placeholders with Higgsfield-generated reels in /public/reels/{slug}.mp4
 "use client";
 
+import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
+import { withBase } from "@/lib/with-base";
 
-type Reel = {
+type Showcase = {
   slug: string;
+  client: string;
   industry: string;
   outcome: string;
+  url: string;
 };
 
-// Industry-anchored scenarios (no fake client metrics).
-// Maps to the real case study registry at zippyscale.in/case-studies/
-const reels: Reel[] = [
-  { slug: "homeopathic-clinic-patient-flow", industry: "Healthcare", outcome: "No-shows 30% to under 15%" },
-  { slug: "coaching-institute-admission-to-enrollment", industry: "Education", outcome: "5 counsellor WhatsApps to 1" },
-  { slug: "auto-parts-distribution-order-automation", industry: "Manufacturing", outcome: "12 hrs/wk to zero on order entry" },
-  { slug: "hvac-manufacturing-po-to-production-automation", industry: "Manufacturing", outcome: "Quote turn 2 days to 4 hrs" },
-  { slug: "d2c-apparel-beauty-retention-automation", industry: "D2C", outcome: "Lead-to-touch 6 hrs to 5 min" },
-  { slug: "hospitality-fnb-reservations-loyalty-stack", industry: "Hospitality", outcome: "Zomato recon 2 days to 90 min" },
+// Real ZippyScale-built landing pages currently live in production.
+// Screenshots captured at 540x960 portrait, sit in /public/showcases/.
+const showcases: Showcase[] = [
+  {
+    slug: "zippyscale-in",
+    client: "ZippyScale India",
+    industry: "Agency funnel",
+    outcome: "₹40L+/yr saved per client",
+    url: "https://zippyscale.in",
+  },
+  {
+    slug: "nubuild",
+    client: "NUBuild",
+    industry: "Construction · Hyderabad",
+    outcome: "₹25 Cr+ projects delivered",
+    url: "https://nubuildco.netlify.app",
+  },
+  {
+    slug: "pawme",
+    client: "PawMe",
+    industry: "D2C · Kickstarter",
+    outcome: "Pre-launch VIP funnel live",
+    url: "https://pawmebot.com",
+  },
+  {
+    slug: "iyra",
+    client: "Iyra · Ethames",
+    industry: "Education · BBA / BCA",
+    outcome: "480 seats sold pre-launch",
+    url: "https://ethames.iyrahub.com",
+  },
+  {
+    slug: "zippyscale-com",
+    client: "ZippyScale.com",
+    industry: "Brand site",
+    outcome: "Production main site",
+    url: "https://zippyscale.com",
+  },
 ];
-
-// Per-reel gradient angle so each placeholder feels distinct.
-const gradientFor = (index: number) => {
-  const angles = [135, 165, 200, 235, 270, 310];
-  const angle = angles[index % angles.length];
-  return `linear-gradient(${angle}deg, #D5EB4B 0%, #2A2A35 75%)`;
-};
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -36,7 +61,7 @@ const containerVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 0, y: 28 },
   show: {
     opacity: 1,
     y: 0,
@@ -56,9 +81,9 @@ export function CinematicReel() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center font-heading text-5xl font-bold tracking-tight text-zippy-charcoal sm:text-6xl mb-4"
+          className="text-center font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-6xl mb-4"
         >
-          Six industries. One stack.
+          Real pages we shipped. Live right now.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -67,7 +92,7 @@ export function CinematicReel() {
           transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/70 mb-16"
         >
-          The same productized playbook adapted to six Indian SMB realities. Same speed, same tracking, same delivery rhythm.
+          Click any card to open the live site. Your build sits in this gallery once we ship.
         </motion.p>
 
         <motion.div
@@ -77,69 +102,94 @@ export function CinematicReel() {
           viewport={{ once: true, margin: "-80px" }}
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {reels.map((reel, index) => (
-            <motion.div
-              key={reel.slug}
+          {showcases.map((s) => (
+            <motion.a
+              key={s.slug}
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
               variants={itemVariants}
-              className="group relative aspect-[9/16] overflow-hidden rounded-2xl shadow-lg ring-1 ring-zippy-charcoal/10 transition-transform duration-500 hover:scale-[1.02]"
+              className="group relative aspect-[9/16] overflow-hidden rounded-2xl bg-zippy-charcoal shadow-lg ring-1 ring-zippy-charcoal/10 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl"
             >
-              {/*
-                When real videos exist, swap the gradient div for:
-                <video
-                  autoPlay muted loop playsInline
-                  src={withBase(`/reels/${reel.slug}.mp4`)}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              */}
-              <div
-                aria-hidden
-                className="absolute inset-0"
-                style={{ background: gradientFor(index) }}
+              <Image
+                src={withBase(`/showcases/${s.slug}.png`)}
+                alt={`${s.client} landing page`}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                priority={false}
               />
 
-              {/* Animated sheen for living-placeholder feel */}
-              <motion.div
+              {/* Bottom scrim for label readability */}
+              <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0"
-                initial={{ opacity: 0.35 }}
-                animate={{ opacity: [0.25, 0.55, 0.25] }}
-                transition={{
-                  duration: 6 + (index % 3),
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 20%, rgba(255,253,247,0.18) 0%, rgba(255,253,247,0) 55%)",
-                }}
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-zippy-charcoal to-transparent"
               />
 
-              {/* Top gradient scrim for tag readability */}
+              {/* Top scrim for tag */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-zippy-charcoal/30 to-transparent"
-              />
-              {/* Bottom gradient scrim for client-name readability */}
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zippy-charcoal/70 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-zippy-charcoal/40 to-transparent"
               />
 
               {/* Outcome tag — top right */}
               <div className="absolute right-4 top-4 z-10">
                 <span className="inline-flex items-center rounded-full bg-zippy-lime px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-zippy-charcoal shadow-sm">
-                  {reel.outcome}
+                  {s.outcome}
                 </span>
               </div>
 
-              {/* Industry name — bottom left */}
-              <div className="absolute bottom-5 left-5 z-10">
+              {/* Client + industry — bottom left */}
+              <div className="absolute bottom-5 left-5 right-5 z-10">
                 <h3 className="font-heading text-xl font-semibold text-zippy-cream drop-shadow-md">
-                  {reel.industry}
+                  {s.client}
                 </h3>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-zippy-cream/80">
+                  {s.industry}
+                </p>
               </div>
-            </motion.div>
+
+              {/* External-link icon — top left */}
+              <div className="absolute left-4 top-4 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zippy-cream/90 text-zippy-charcoal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h5v5M19 5L10 14M19 14v5H5V5h5" />
+                  </svg>
+                </span>
+              </div>
+            </motion.a>
           ))}
+
+          {/* "Yours next" CTA card — same dimensions, conversion-focused */}
+          <motion.a
+            href="#lead-form"
+            variants={itemVariants}
+            className="group relative flex aspect-[9/16] flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-zippy-charcoal/20 bg-zippy-cream p-6 text-center transition-all duration-500 hover:border-zippy-lime hover:bg-white hover:shadow-xl"
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{
+                background:
+                  "radial-gradient(circle at center, rgba(213,235,75,0.12) 0%, transparent 60%)",
+              }}
+            />
+            <span className="relative font-mono text-[11px] uppercase tracking-[0.25em] text-zippy-charcoal/60">
+              Slot 6
+            </span>
+            <h3 className="relative mt-6 font-heading text-3xl font-semibold leading-tight text-zippy-charcoal">
+              Yours, next.
+            </h3>
+            <p className="relative mt-3 font-body text-sm text-zippy-charcoal/70">
+              Live in 7 days from payment. Sits in this gallery alongside the rest.
+            </p>
+            <span className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-zippy-lime px-5 py-2.5 font-heading text-sm font-semibold text-zippy-charcoal shadow-sm transition-transform duration-300 group-hover:scale-[1.04]">
+              Request a call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </motion.a>
         </motion.div>
       </div>
     </section>
