@@ -83,7 +83,7 @@ export function CinematicReel() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-6xl mb-4"
         >
-          Real pages we shipped. Live right now.
+          Five live pages. Click any of them.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -92,7 +92,7 @@ export function CinematicReel() {
           transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/70 mb-16"
         >
-          Click any card to open the live site. Your build sits in this gallery once we ship.
+          Real ZippyScale builds, all in production. Click any card to open the live site. Yours sits next to them once we ship.
         </motion.p>
 
         <motion.div

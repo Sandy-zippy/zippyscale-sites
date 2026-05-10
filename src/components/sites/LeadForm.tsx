@@ -184,7 +184,7 @@ export function LeadForm() {
             variants={item}
             className="font-mono text-xs uppercase tracking-[0.2em] text-zippy-lime"
           >
-            Get a quote
+            Three fields. Real human on the call.
           </motion.span>
 
           {/* Heading */}
@@ -192,15 +192,16 @@ export function LeadForm() {
             variants={item}
             className="mt-2 text-center font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-cream sm:text-6xl"
           >
-            Tell us what you need.
+            Tell us what you need.{" "}
+            <span className="text-zippy-cream/55">We call you back today.</span>
           </motion.h2>
 
           {/* Sub */}
           <motion.p
             variants={item}
-            className="mx-auto mt-4 mb-12 max-w-xl text-center font-body text-lg leading-relaxed text-zippy-cream/70"
+            className="mx-auto mt-4 mb-12 max-w-xl text-center font-body text-lg leading-relaxed text-zippy-cream/75"
           >
-            30 seconds. Sandy or Bhargav calls in your chosen slot. Quote on the call.
+            Sandy or Bhargav rings you in your chosen slot, audits your current page live on the call, and quotes the right tier. No proposal PDFs. No two-week back-and-forth.
           </motion.p>
 
           <AnimatePresence mode="wait">
@@ -301,7 +302,7 @@ export function LeadForm() {
                     disabled={!isValid || submitting}
                     className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-zippy-lime px-8 font-heading text-lg font-semibold text-zippy-charcoal shadow-sm ring-1 ring-zippy-charcoal/10 transition-all duration-300 hover:scale-[1.01] hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-zippy-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-sm"
                   >
-                    {submitting ? "Sending…" : "Request my call"}
+                    {submitting ? "Sending…" : "Book my call →"}
                   </button>
                 </motion.div>
 
@@ -373,10 +374,10 @@ export function LeadForm() {
                 </motion.div>
 
                 <h3 className="font-heading text-5xl font-bold tracking-tight text-zippy-cream sm:text-6xl">
-                  Got it.
+                  Booked.
                 </h3>
-                <p className="mx-auto mt-4 max-w-lg font-body text-lg leading-relaxed text-zippy-cream/70">
-                  We will call you in your chosen slot today or tomorrow. Watch for a +91 ZippyScale number.
+                <p className="mx-auto mt-4 max-w-lg font-body text-lg leading-relaxed text-zippy-cream/75">
+                  Sandy or Bhargav calls you in your chosen slot today or tomorrow from a +91 ZippyScale number. We&apos;ll audit your page live on the call.
                 </p>
               </motion.div>
             )}

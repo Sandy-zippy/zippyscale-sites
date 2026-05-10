@@ -100,11 +100,11 @@ export function Hero() {
           animate="show"
           className="flex flex-col items-center"
         >
-          {/* Freshness badge */}
+          {/* Offer badge — the meaty pitch lives up here */}
           <motion.div variants={item}>
-            <span className="inline-flex items-center gap-2 rounded-full bg-zippy-lime px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-zippy-charcoal shadow-sm ring-1 ring-zippy-charcoal/10">
+            <span className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-zippy-lime px-5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-zippy-charcoal shadow-sm ring-1 ring-zippy-charcoal/10 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-zippy-charcoal" />
-              New offer · May 2026
+              Indian SMBs · LP ₹50K / 7 days · Site ₹1L / 14 days
             </span>
           </motion.div>
 
@@ -127,12 +127,13 @@ export function Hero() {
             <br className="hidden sm:block" /> Conversion-tracked.
           </motion.h1>
 
-          {/* Sub */}
+          {/* Sub — punchy benefit, not feature list */}
           <motion.p
             variants={item}
-            className="mt-8 max-w-2xl font-body text-lg leading-relaxed text-zippy-charcoal/70 sm:text-xl"
+            className="mt-8 max-w-2xl font-body text-lg leading-relaxed text-zippy-charcoal/75 sm:text-xl"
           >
-            For Indian SMBs running ads. Landing page <span className="font-mono font-semibold text-zippy-charcoal">₹50K · 7 days.</span> Website <span className="font-mono font-semibold text-zippy-charcoal">₹1L · 14 days.</span> Tracking baked in. Pricing visible.
+            Your ads are landing on slow WordPress, broken trackers, or a freelancer&apos;s half-baked Framer.{" "}
+            <span className="text-zippy-charcoal">We rebuild the page in under two weeks. Fixed price. New offer, May 2026.</span>
           </motion.p>
 
           {/* CTAs */}

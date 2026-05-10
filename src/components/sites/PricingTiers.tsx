@@ -19,48 +19,48 @@ const tiers: Tier[] = [
     name: "Sprint Page",
     priceCurrency: "₹",
     priceLabel: "50,000",
-    headline: "Landing page in 7 days",
+    headline: "One page that converts your cold ads. Live in 7 days.",
     bullets: [
-      "1 high-converting LP",
-      "Custom motion design",
-      "Tracking pre-wired (GA4 + Meta Pixel + GHL)",
-      "Mobile-first",
-      "1 revision",
-      "100% upfront",
+      "1 conversion-built landing page",
+      "Custom motion (Higgsfield + Framer Motion)",
+      "GA4, Meta Pixel, GHL pre-wired",
+      "Mobile-first by default",
+      "1 revision round",
+      "100% upfront, kicks off same day",
     ],
-    cta: "Request a call",
+    cta: "Get my call",
     ctaHref: "#lead-form",
   },
   {
     name: "Quick Site",
     priceCurrency: "₹",
     priceLabel: "1,00,000",
-    headline: "Full website in 14 days",
+    headline: "Full brand site you can run ads to. 14 days.",
     bullets: [
-      "5–7 pages",
-      "Same tracking",
-      "SEO-ready",
-      "WordPress migration included",
-      "2 revisions",
-      "30-day post-launch",
-      "50/50 payment",
+      "5–7 pages, mobile-first",
+      "Same tracking + per-page conversion goals",
+      "SEO clean (meta, schema, sitemap)",
+      "WordPress migration included if needed",
+      "2 revision rounds",
+      "30 days bug-fix support after launch",
+      "50/50 payment, 50% kicks off Day 1",
     ],
-    cta: "Request a call",
+    cta: "Get my call",
     ctaHref: "#lead-form",
     featured: true,
   },
   {
     name: "Custom",
     priceLabel: "Price on call",
-    headline: "Beyond standard scope",
+    headline: "Bigger than this. Quoted on the call.",
     bullets: [
-      "Multi-page enterprise",
-      "Custom integrations",
-      "eCommerce",
-      "Multi-language",
-      "App-like UX",
+      "Multi-page enterprise builds",
+      "Custom integrations (Zoho, Salesforce, ERP)",
+      "eCommerce + Shopify migrations",
+      "Multi-language and multi-region",
+      "App-like product UX, not just marketing",
     ],
-    cta: "Request a call",
+    cta: "Get my call",
     ctaHref: "#lead-form",
   },
 ];
@@ -126,10 +126,10 @@ export function PricingTiers() {
             Pricing
           </span>
           <h2 className="mt-4 text-center font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-6xl">
-            Two prices. Three days from quote to live.
+            Two prices on the page. One quote on the call.
           </h2>
-          <p className="mx-auto mt-4 mb-16 max-w-2xl text-center font-body text-lg leading-relaxed text-zippy-charcoal/70">
-            Pick the tier, request a call, pay advance, we build. Tracking baked in. No agency fluff. No hidden hours.
+          <p className="mx-auto mt-4 mb-16 max-w-2xl text-center font-body text-lg leading-relaxed text-zippy-charcoal/75">
+            Most agencies hide pricing for a reason. Ours is here so we both find out in 30 seconds whether we&apos;re a fit. Pick the tier, get the call, advance on the spot, we start same day.
           </p>
         </motion.div>
 

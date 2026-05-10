@@ -91,13 +91,13 @@ export function CaseStudies() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <p className="font-mono text-xs uppercase tracking-widest text-zippy-lime-dark mb-4">
-            10 industry scenarios · 4-week playbooks
+            10 industry playbooks
           </p>
           <h2 className="font-heading text-5xl sm:text-6xl text-zippy-charcoal mb-6">
-            Find your industry. Read what we&apos;d build.
+            Click your industry. See exactly what we&apos;d ship.
           </h2>
-          <p className="font-body text-lg text-zippy-charcoal/70 max-w-2xl mx-auto">
-            Each scenario is a real Indian SMB pain we&apos;ve mapped end-to-end. With the 4-week stack, the before/after numbers, and the price. Click any card to read the full playbook.
+          <p className="font-body text-lg text-zippy-charcoal/75 max-w-2xl mx-auto">
+            Each card is a real Indian SMB pain mapped end-to-end. The 4-week stack, the before/after numbers, the actual price. No NDA gates, no proposal-in-a-week.
           </p>
         </div>
 

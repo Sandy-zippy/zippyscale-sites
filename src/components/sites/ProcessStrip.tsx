@@ -65,16 +65,16 @@ export function ProcessStrip() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center font-heading text-5xl font-bold tracking-tight text-zippy-charcoal sm:text-6xl mb-4"
         >
-          From request to live in 7 days.
+          Form to live URL in 7 days. 14 for full sites.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/70 mb-16"
+          className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/75 mb-16"
         >
-          Same productized flow every time. No scope creep. No surprise invoices.
+          One discovery call. One copy round. One design review. Live. Same rhythm every project. No proposal PDFs, no scope creep, no surprise invoices.
         </motion.p>
 
         {/* Desktop horizontal timeline */}
