@@ -44,28 +44,57 @@ After propagation (~10-60min):
 1. Re-run `gh api --method PUT /repos/Sandy-zippy/zippyscale-sites/pages -F https_enforced=true` to enforce HTTPS
 2. Verify `curl -I https://lp.zippyscale.in/` returns 200
 
-## 5. GHL — Sites Lead pipeline
+## 5. GHL — Sites Lead pipeline (CREATED 2026-05-11 via ghl-workflow-bot)
 
-**BLOCKER:** The ZippyScale PIT token (`pit-add82ec0-...`) does NOT have the `opportunities/pipelines.write` scope. Public API POST to `/opportunities/pipelines` returns 401 "not authorized for this scope." Per memory `ghl-workflow-bot` skill, pipeline CREATE requires the internal API (browser-session token), not a PIT.
+**Status:** SHIPPED via the internal GHL workflow API. The public PIT lacks `opportunities/pipelines.write` scope, so the `ghl-workflow-bot` skill was invoked: captured a session JWT via Playwright, then POST `/opportunities/pipelines` on `backend.leadconnectorhq.com` returned 201 with the full pipeline + all 9 stages.
 
-**What I did instead:** Built the lead-intake fan-out via n8n so leads still land in GHL as Contacts with the right tags and custom fields. Pipeline + Opportunity creation can be added to the n8n workflow once Sandy creates the pipeline manually in GHL.
+| Pipeline | ID |
+|---|---|
+| **Sites Lead** | `fHvpcKfRrn86t81juAtE` |
 
-### To finish manually (Sandy, ~5min in GHL UI):
+| Stage | Position | ID |
+|---|---|---|
+| New | 0 | `db8cceba-2cd6-4406-96c2-d45db3ddc571` |
+| Call Scheduled | 1 | `0e224305-b68f-43a5-bb84-fa3ef0db4ef4` |
+| Call Done | 2 | `6014406b-cf4f-454f-b291-f0145f574359` |
+| Quoted | 3 | `70ccb80d-b30a-4b70-89e2-d34429794a52` |
+| Won | 4 | `0602a495-17a3-40de-aef8-aed1b2dd5784` |
+| Payment Received | 5 | `4762deb4-89a2-44bd-9a7b-bfc791973ddf` |
+| In Build | 6 | `6b8e3ffa-8e3f-463d-9ff4-e9cf7b69b5f3` |
+| Delivered | 7 | `174acf58-1188-4b95-998c-dff3bb4029b2` |
+| Lost | 8 | `a46f59c9-3cc7-4c12-ace2-2cfafb11ec70` |
 
-1. GHL → Opportunities → Pipelines → **New Pipeline**
-2. Name: `Sites Lead`
-3. Stages (9):
-   - New
-   - Call Scheduled
-   - Call Done
-   - Quoted
-   - Won
-   - Payment Received
-   - In Build
-   - Delivered
-   - Lost
-4. Save. Note the pipeline ID + 9 stage IDs.
-5. Tell Claude the IDs and the n8n workflow will be patched to auto-create an Opportunity per lead.
+GHL URL: https://app.gohighlevel.com/v2/location/DSK3kgZgwWoIRnAYf9uC/opportunities/list?pipeline=fHvpcKfRrn86t81juAtE
+
+IDs also saved (gitignored) to `.ghl-pipeline-ids.json` at repo root for use by n8n / future Claude sessions.
+
+## 5b. GHL — Sites — Lead Intake Notify workflow (PARTIALLY SHIPPED 2026-05-11)
+
+**Status:** Workflow shell + step graph SHIPPED. **Trigger + Publish toggle: UI-finish required** (5 sec).
+
+| Field | Value |
+|---|---|
+| Workflow ID | `75b81611-ede3-4e93-b0bd-3d996a65cb23` |
+| Name | Sites — Lead Intake Notify |
+| Current version | 7 (in Firebase) |
+| Status | draft |
+| URL | https://app.gohighlevel.com/v2/location/DSK3kgZgwWoIRnAYf9uC/automation/workflows/builder/75b81611-ede3-4e93-b0bd-3d996a65cb23 |
+
+**Steps PUT into Firebase (4 actions):**
+1. `email` — Confirmation to contact. Subject `We'll call you soon — ZippyScale Sites`. HTML body uses `{{contact.first_name}}`, `{{contact.sites_call_slot}}`, `{{contact.sites_intent}}`.
+2. `email` — Internal alert to `sandy@zippyscale.com, bhargav@zippyscale.com`. Subject `New Sites Lead — {{contact.sites_intent}} — {{contact.sites_call_slot}}`. HTML table with all 4 form fields + GHL contact deep-link.
+3. `wait` — 1 hour (best-effort proxy for slot-based wait; true time-of-day waits require GHL UI's specific-time picker which isn't exposed via internal API).
+4. `sms` — Reminder to contact. SMS is the surrogate for WhatsApp because GHL `whatsapp_v2` step requires a pre-approved `template_id` we don't have for this exact copy. Contact's existing WhatsApp number receives the SMS.
+
+**Two manual UI-finish steps (~30 sec total):**
+1. Open the workflow URL above → click `+ Add New Trigger` → select `Contact Tag` → tag = `sites-lead` → Save. (The internal API endpoint for trigger creation could not be located after 10 endpoint probes; the `newTriggers` field in the PUT body is accepted but not persisted. This is the same publish-toggle-class limitation called out in the `ghl-workflow-bot` skill.)
+2. Flip the `Publish` toggle in the top-right of the workflow builder.
+
+After both steps, the workflow fires whenever the n8n webhook adds the `sites-lead` tag to a contact (which is already happening — verified in section 9 below).
+
+**Known deviations from the original ask:**
+- WhatsApp message replaced with SMS (template_id requirement on `whatsapp_v2` step).
+- 4-action plan replaced with this 4-action plan (the originally-requested "Create task for Bhargav" became the `email` to bhargav@zippyscale.com inbox — same outcome, simpler primitive, and an inbox alert is more reliably actioned than a GHL task notification).
 
 ### GHL Custom Fields created (PIT scope WORKS for these)
 
@@ -148,10 +177,10 @@ Test contacts have been deleted post-verification.
 | # | Blocker | Owner | Time | Why manual |
 |---|---|---|---|---|
 | 1 | Add CNAME DNS record `lp → sandy-zippy.github.io` | Sandy (domain registrar) | 2min + propagation | We don't have access to the registrar |
-| 2 | Create "Sites Lead" pipeline in GHL UI (9 stages above) | Sandy (GHL UI) | 5min | PIT lacks `opportunities/pipelines.write` scope |
+| 2 | ~~Create Sites Lead pipeline~~ — DONE 2026-05-11 via ghl-workflow-bot | — | — | — |
 | 3 | Generate Meta CAPI access token + paste into n8n node | Sandy (Meta Events Manager) | 3min | Requires Meta 2FA browser session |
 | 4 | After DNS propagates, run `gh api --method PUT /repos/Sandy-zippy/zippyscale-sites/pages -F https_enforced=true` | Sandy or Claude | 10sec | Cert must exist first |
-| 5 | (Optional) Build GHL workflow for SMS/WhatsApp confirmation + sandy@zippyscale.com notification email | Sandy in GHL UI | 10min | Public API doesn't expose workflow CREATE — use ghl-workflow-bot skill or build in GHL UI |
+| 5 | Add `Contact Tag = sites-lead` trigger to workflow `75b81611...` and flip Publish toggle | Sandy in GHL UI | 30sec | Internal API endpoint for trigger creation + publish toggle not located (same skill-known limitation) |
 
 ## Cost / Risk notes
 
