@@ -71,7 +71,7 @@ export function StackFlex() {
           transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
           className="mt-2 font-heading text-4xl font-bold tracking-tight text-zippy-cream sm:text-5xl"
         >
-          This page was built with the same stack we&apos;ll use for yours.
+          This page was built with the same stack we'll use for yours.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -81,7 +81,7 @@ export function StackFlex() {
           className="mt-4 max-w-2xl font-body text-base leading-relaxed text-zippy-cream/70"
         >
           No black box. Same tools, same speed, same tracking. The site
-          you&apos;re looking at right now is the proof.
+          you're looking at right now is the proof.
         </motion.p>
 
         {/* Static wrapping grid on small screens — fades in stagger */}

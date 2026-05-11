@@ -68,6 +68,7 @@ function getUtmParams(): { utmSource: string; utmCampaign: string; utmContent: s
 }
 
 export function LeadForm() {
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [intent, setIntent] = useState<string>("");
   const [slot, setSlot] = useState<string>("");
@@ -75,7 +76,7 @@ export function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isValid = phone.trim().length >= 10 && intent !== "" && slot !== "";
+  const isValid = name.trim().length >= 2 && phone.trim().length >= 10 && intent !== "" && slot !== "";
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -86,6 +87,7 @@ export function LeadForm() {
 
     const utm = getUtmParams();
     const payload = {
+      name: name.trim(),
       phone: phone.trim(),
       intent,
       slot,
@@ -184,7 +186,7 @@ export function LeadForm() {
             variants={item}
             className="font-mono text-xs uppercase tracking-[0.2em] text-zippy-lime"
           >
-            Three fields. Real human on the call.
+            Four fields. Real human on the call.
           </motion.span>
 
           {/* Heading */}
@@ -216,6 +218,28 @@ export function LeadForm() {
                 className="w-full"
                 noValidate
               >
+                {/* Name */}
+                <motion.div variants={item} className="mb-6">
+                  <Label
+                    htmlFor="lead-name"
+                    className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-zippy-cream/60"
+                  >
+                    Your name
+                  </Label>
+                  <Input
+                    id="lead-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    minLength={2}
+                    placeholder="Rajesh Kumar"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="h-14 w-full rounded-xl border border-zippy-cream/20 bg-zippy-cream/10 px-4 font-body text-lg text-zippy-cream placeholder:text-zippy-cream/30 focus-visible:border-zippy-lime focus-visible:ring-2 focus-visible:ring-zippy-lime/40"
+                  />
+                </motion.div>
+
                 {/* Phone */}
                 <motion.div variants={item} className="mb-8">
                   <Label
@@ -377,7 +401,7 @@ export function LeadForm() {
                   Booked.
                 </h3>
                 <p className="mx-auto mt-4 max-w-lg font-body text-lg leading-relaxed text-zippy-cream/75">
-                  Sandy or Bhargav calls you in your chosen slot today or tomorrow from a +91 ZippyScale number. We&apos;ll audit your page live on the call.
+                  Sandy or Bhargav calls you in your chosen slot today or tomorrow from a +91 ZippyScale number. We'll audit your page live on the call.
                 </p>
               </motion.div>
             )}

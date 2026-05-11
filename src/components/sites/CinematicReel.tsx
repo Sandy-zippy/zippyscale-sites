@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { withBase } from "@/lib/with-base";
 
@@ -12,43 +11,50 @@ type Showcase = {
   url: string;
 };
 
-// Real ZippyScale-built landing pages currently live in production.
-// Screenshots captured at 540x960 portrait, sit in /public/showcases/.
+// Six real ZippyScale client landing pages from zippyscale.com/casestudies1.
+// Videos are 8s autoplay-loops at 540x960, stored in /public/reels/{slug}.mp4.
 const showcases: Showcase[] = [
   {
-    slug: "zippyscale-in",
-    client: "ZippyScale India",
-    industry: "Agency funnel",
-    outcome: "₹40L+/yr saved per client",
-    url: "https://zippyscale.in",
+    slug: "scale-your-results",
+    client: "Scale Your Results",
+    industry: "SaaS · RealEstate Tech",
+    outcome: "+523% demo bookings · 37x LTV:CAC",
+    url: "https://kind-customers-853995.framer.app/",
   },
   {
-    slug: "nubuild",
-    client: "NUBuild",
-    industry: "Construction · Hyderabad",
-    outcome: "₹25 Cr+ projects delivered",
-    url: "https://nubuildco.netlify.app",
+    slug: "proximity-interior",
+    client: "Proximity Interior Design",
+    industry: "Interior Design",
+    outcome: "+287% qualified consults · +42% project value",
+    url: "https://foolish-changes-087127.framer.app/",
   },
   {
-    slug: "pawme",
-    client: "PawMe",
-    industry: "D2C · Kickstarter",
-    outcome: "Pre-launch VIP funnel live",
-    url: "https://pawmebot.com",
+    slug: "metropointe-dental",
+    client: "Metro Pointe Dental",
+    industry: "Dental · Burnaby, Canada",
+    outcome: "600K+ smiles · 30+ years heritage",
+    url: "https://www.metropointedental.com/",
   },
   {
-    slug: "iyra",
-    client: "Iyra · Ethames",
-    industry: "Education · BBA / BCA",
-    outcome: "480 seats sold pre-launch",
-    url: "https://ethames.iyrahub.com",
+    slug: "riarh-group",
+    client: "Riarh Group",
+    industry: "Construction · BC + Arizona",
+    outcome: "Repositioned price → premium",
+    url: "https://www.riarhgroup.com/",
   },
   {
-    slug: "zippyscale-com",
-    client: "ZippyScale.com",
-    industry: "Brand site",
-    outcome: "Production main site",
-    url: "https://zippyscale.com",
+    slug: "saheb-singh-realtor",
+    client: "Saheb Singh · Realtor",
+    industry: "Real Estate · Canada",
+    outcome: "Immigrant-focused brand build",
+    url: "https://modern-priority-549487.framer.app/",
+  },
+  {
+    slug: "world-of-celestial",
+    client: "World of Celestial",
+    industry: "Luxury Resort · Wellness",
+    outcome: "Cinematic multi-audience LPs",
+    url: "https://responsible-photos-942544.framer.app/",
   },
 ];
 
@@ -76,6 +82,15 @@ export function CinematicReel() {
       className="relative w-full overflow-hidden bg-zippy-cream py-24"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="text-center font-mono text-xs uppercase tracking-[0.22em] text-zippy-lime-dark mb-4"
+        >
+          Real work · zippyscale.com/casestudies1
+        </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,16 +98,16 @@ export function CinematicReel() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center font-heading text-5xl font-bold leading-[1.05] tracking-tight text-zippy-charcoal sm:text-6xl mb-4"
         >
-          Five live pages. Click any of them.
+          Six live sites we shipped. All playing.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/70 mb-16"
+          className="mx-auto max-w-2xl text-center font-body text-lg text-zippy-charcoal/75 mb-16"
         >
-          Real ZippyScale builds, all in production. Click any card to open the live site. Yours sits next to them once we ship.
+          Each card is a real client site running in production. Hover or tap to open the live URL.
         </motion.p>
 
         <motion.div
@@ -111,29 +126,31 @@ export function CinematicReel() {
               variants={itemVariants}
               className="group relative aspect-[9/16] overflow-hidden rounded-2xl bg-zippy-charcoal shadow-lg ring-1 ring-zippy-charcoal/10 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl"
             >
-              <Image
-                src={withBase(`/showcases/${s.slug}.png`)}
-                alt={`${s.client} live landing page screenshot, ${s.industry}, ${s.outcome}`}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                priority={false}
+              <video
+                src={withBase(`/reels/${s.slug}.mp4`)}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={`${s.client} live landing page video preview`}
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
 
               {/* Bottom scrim for label readability */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-zippy-charcoal to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-zippy-charcoal via-zippy-charcoal/80 to-transparent"
               />
 
-              {/* Top scrim for tag */}
+              {/* Top scrim for outcome tag */}
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-zippy-charcoal/40 to-transparent"
               />
 
-              {/* Outcome tag — top right */}
-              <div className="absolute right-4 top-4 z-10">
+              {/* Outcome tag — top right, lime pill */}
+              <div className="absolute right-4 top-4 z-10 max-w-[70%]">
                 <span className="inline-flex items-center rounded-full bg-zippy-lime px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-zippy-charcoal shadow-sm">
                   {s.outcome}
                 </span>
@@ -141,7 +158,7 @@ export function CinematicReel() {
 
               {/* Client + industry — bottom left */}
               <div className="absolute bottom-5 left-5 right-5 z-10">
-                <h3 className="font-heading text-xl font-semibold text-zippy-cream drop-shadow-md">
+                <h3 className="font-heading text-xl font-semibold leading-tight text-zippy-cream drop-shadow-md">
                   {s.client}
                 </h3>
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-zippy-cream/80">
@@ -149,10 +166,17 @@ export function CinematicReel() {
                 </p>
               </div>
 
-              {/* External-link icon — top left */}
-              <div className="absolute left-4 top-4 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zippy-cream/90 text-zippy-charcoal">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
+              {/* Live indicator + external-link icon — top left */}
+              <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
+                <span className="flex h-6 items-center gap-1.5 rounded-full bg-zippy-charcoal/70 px-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-zippy-cream backdrop-blur-sm">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zippy-lime opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-zippy-lime" />
+                  </span>
+                  Live
+                </span>
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zippy-cream/90 text-zippy-charcoal opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3 w-3">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h5v5M19 5L10 14M19 14v5H5V5h5" />
                   </svg>
                 </span>
@@ -160,7 +184,7 @@ export function CinematicReel() {
             </motion.a>
           ))}
 
-          {/* "Yours next" CTA card — same dimensions, conversion-focused */}
+          {/* "Yours next" CTA card — same dimensions */}
           <motion.a
             href="#lead-form"
             variants={itemVariants}
@@ -175,12 +199,12 @@ export function CinematicReel() {
               }}
             />
             <span className="relative font-mono text-[11px] uppercase tracking-[0.25em] text-zippy-charcoal/60">
-              Slot 6
+              Slot 7
             </span>
             <h3 className="relative mt-6 font-heading text-3xl font-semibold leading-tight text-zippy-charcoal">
               Yours, next.
             </h3>
-            <p className="relative mt-3 font-body text-sm text-zippy-charcoal/70">
+            <p className="relative mt-3 font-body text-sm text-zippy-charcoal/75">
               Live in 7 days from payment. Sits in this gallery alongside the rest.
             </p>
             <span className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-zippy-lime px-5 py-2.5 font-heading text-sm font-semibold text-zippy-charcoal shadow-sm transition-transform duration-300 group-hover:scale-[1.04]">

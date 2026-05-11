@@ -94,7 +94,7 @@ export function CaseStudies() {
             10 industry playbooks
           </p>
           <h2 className="font-heading text-5xl sm:text-6xl text-zippy-charcoal mb-6">
-            Click your industry. See exactly what we&apos;d ship.
+            Click your industry. See exactly what we'd ship.
           </h2>
           <p className="font-body text-lg text-zippy-charcoal/75 max-w-2xl mx-auto">
             Each card is a real Indian SMB pain mapped end-to-end. The 4-week stack, the before/after numbers, the actual price. No NDA gates, no proposal-in-a-week.
@@ -139,7 +139,7 @@ export function CaseStudies() {
         </div>
 
         <p className="text-center font-body text-xs text-zippy-charcoal/50 mt-10 max-w-2xl mx-auto">
-          Scenarios are anchored to real Indian SMB ICPs we&apos;ve worked with. Outcome ranges reflect what&apos;s typical for the setup, not promised individual results.
+          Scenarios are anchored to real Indian SMB ICPs we've worked with. Outcome ranges reflect what's typical for the setup, not promised individual results.
         </p>
       </div>
     </section>

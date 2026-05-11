@@ -129,7 +129,7 @@ export function PricingTiers() {
             Two prices on the page. One quote on the call.
           </h2>
           <p className="mx-auto mt-4 mb-16 max-w-2xl text-center font-body text-lg leading-relaxed text-zippy-charcoal/75">
-            Most agencies hide pricing for a reason. Ours is here so we both find out in 30 seconds whether we&apos;re a fit. Pick the tier, get the call, advance on the spot, we start same day.
+            Most agencies hide pricing for a reason. Ours is here so we both find out in 30 seconds whether we're a fit. Pick the tier, get the call, advance on the spot, we start same day.
           </p>
         </motion.div>
 

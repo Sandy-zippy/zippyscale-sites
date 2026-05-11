@@ -4,7 +4,6 @@ import { SocialProofBar } from "@/components/sites/SocialProofBar";
 import { CinematicReel } from "@/components/sites/CinematicReel";
 import { PricingTiers } from "@/components/sites/PricingTiers";
 import { USPStrip } from "@/components/sites/USPStrip";
-import { CaseStudies } from "@/components/sites/CaseStudies";
 import { ProcessStrip } from "@/components/sites/ProcessStrip";
 import { StackFlex } from "@/components/sites/StackFlex";
 import { BeforeAfter } from "@/components/sites/BeforeAfter";
@@ -25,7 +24,6 @@ export default function Page() {
       <CinematicReel />
       <PricingTiers />
       <USPStrip />
-      <CaseStudies />
       <ProcessStrip />
       <StackFlex />
       <BeforeAfter />
